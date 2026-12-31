@@ -42,6 +42,7 @@ function update_script() {
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "kept" "keptinventory/kept" "tarball"
 
     restore_backup
+    sed -i "s|^KEPT_VERSION=.*|KEPT_VERSION=$(cat ~/.kept)|" /opt/kept/.env
 
     NODE_VERSION="24" NODE_MODULE="pnpm@$(jq -r '.packageManager | split("@")[1]' /opt/kept/package.json)" setup_nodejs
 
