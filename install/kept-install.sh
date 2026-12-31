@@ -71,7 +71,12 @@ set +a
 exec node /opt/kept/apps/server/dist/cli/index.js "$@"
 EOF2
 chmod 755 /usr/local/bin/kept
-PGHOST=127.0.0.1 PGUSER=kept_admin PGPASSWORD="$PG_DB_PASS" PGDATABASE=kept $STD kept bootstrap
+PGHOST=127.0.0.1 PGUSER=kept_admin PGPASSWORD="$PG_DB_PASS" PGDATABASE=kept \
+  KEPT_DB_OWNER_PASSWORD_FILE=/var/lib/kept/owner/kept_owner \
+  KEPT_DB_APP_PASSWORD_FILE=/var/lib/kept/config/database/kept_app \
+  KEPT_DB_AUTH_PASSWORD_FILE=/var/lib/kept/config/database/kept_auth \
+  KEPT_DB_SYSTEM_PASSWORD_FILE=/var/lib/kept/config/database/kept_system \
+  $STD node /opt/kept/apps/server/dist/cli/index.js bootstrap
 PGHOST=127.0.0.1 PGUSER=kept_admin PGPASSWORD="$PG_DB_PASS" PGDATABASE=kept $STD psql -c "ALTER ROLE kept_admin NOSUPERUSER NOLOGIN"
 msg_ok "Configured Kept"
 
