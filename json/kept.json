@@ -1,0 +1,49 @@
+{
+  "name": "Kept",
+  "slug": "kept",
+  "categories": [
+    12
+  ],
+  "date_created": "2026-12-31",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://keptinventory.info/",
+  "website": "https://keptinventory.info/",
+  "repository": "https://github.com/keptinventory/kept",
+  "logo": "https://keptinventory.info/favicon.svg",
+  "description": "Kept is a self-hosted, open-source home inventory: where things are, what they are, and what is due. It has QR labels, warranty tracking, a 3D map, an offline phone app, and a built-in AI assistant with an MCP server.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/kept.sh",
+      "config_path": "/opt/kept/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "On first visit Kept asks for a setup code, then creates the first account. The code is printed once in the log: journalctl -u kept | grep 'KEPT SETUP CODE'",
+      "type": "info"
+    },
+    {
+      "text": "KEPT_PUBLIC_URL in /opt/kept/.env defaults to http://<container IP>:8080. If you put Kept behind a reverse proxy with HTTPS (needed for the phone app and QR scanning), set it to that address and run systemctl restart kept.",
+      "type": "info"
+    },
+    {
+      "text": "Keep the recovery kit: run 'kept admin recovery-kit'. Without the keys in /var/lib/kept/config, secret values and backups are unreadable.",
+      "type": "warning"
+    }
+  ]
+}
